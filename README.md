@@ -2,6 +2,14 @@
 
 Python 3으로 구현한 RV32IM 2패스 어셈블러입니다. 단일 `.s` 파일을 읽고 CPUlator의 RISC-V DE10-Lite 시스템에 주소 `0x00010000`부터 적재할 raw 바이너리를 만듭니다.
 
+## 제출 영상
+
+1. [공통 어셈블 영상](https://youtu.be/SlytW1l1Sxo) — PowerShell에서 예제 1과 3을 어셈블하고, 생성된 바이너리 파일명과 크기를 확인합니다.
+2. [예제 1 스톱워치](https://youtu.be/VHWsaTzaZF4) — `asm_example1.bin`을 CPUlator에 적재하고 HEX의 시간 증가와 초기화를 확인합니다.
+3. [예제 3 VGA 공 튀기기](https://youtu.be/wQ6sszYVpOQ) — `asm_example3.bin`을 CPUlator에 적재하고 VGA의 공 이동과 색 변화를 확인합니다.
+
+제공 예제 4개는 모두 어셈블에 성공했습니다. 자동 테스트 결과와 예제별 CPUlator 확인 상태는 [검증 과정 및 결과](docs/verification.md)에 정리했습니다.
+
 ## 설치와 실행
 
 Python 3.10 이상이 필요합니다. 어셈블러 실행에는 Python 표준 라이브러리만 사용합니다.
@@ -37,7 +45,7 @@ python -B -m pytest -o cache_dir=.work/pytest-cache
 3. **Registers**에서 `pc` 값을 클릭해 `0x00010000`을 입력하고 Enter를 누릅니다. **Disassembly**의 첫 기계어를 `.lst` 첫 줄과 비교한 뒤 **Continue**로 실행합니다.
 4. raw 이미지에 ELF 섹션 정보가 없어 코드 구역 또는 코드 변경 검사로 정지하면 **Settings → Debugging Checks**에서 해당 검사만 해제하고 PC 및 적재 주소를 확인한 뒤 다시 실행합니다. 각 예제는 새 세션에서 적재합니다.
 
-Memory 파일 적재, 레지스터 수정, 디버거 검사에 대한 설명은 [CPUlator 공식 문서](https://cpulator.01xz.net/doc/)에 있습니다. 예제별 확인 항목과 영상 순서는 [검증 과정 및 결과](docs/verification.md)에 적었습니다.
+Memory 파일 적재, 레지스터 수정, 디버거 검사에 대한 설명은 [CPUlator 공식 문서](https://cpulator.01xz.net/doc/)에 있습니다.
 
 ## 저장소 구성
 
